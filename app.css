@@ -13,7 +13,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .drop-zone:focus-wit
 #toolbar button, #toolbar .toolbar-button { font-size: 11px; }
 #page-label { margin-right: auto; }
 #save-status { width: 100%; font-size: 12px; color: #a1b0be; }
-#grid { display: grid; grid-template-columns: repeat(auto-fill, 200px); grid-auto-rows: 178px; gap: 15px; margin: 60px 0 20px 30px; padding-right: 15px; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, 200px); grid-auto-rows: 178px; gap: 15px; margin: 60px 0 20px 30px; }
 .tile { width: 200px; height: 178px; text-align: center; position: relative; min-width: 0; }
 .tile .tile-image { display: block; width: 200px; height: 125px; object-fit: contain; opacity: .75; }
 .tile a:hover .tile-image, .tile a:focus-visible .tile-image { opacity: 1; }
@@ -49,6 +49,12 @@ input, select { width: 100%; padding: 10px; border-radius: 5px; border: 1px soli
 #form-error { color: #ffb3b3; font-size: 14px; }
 .folder-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; border-bottom: 1px solid #303c48; padding-bottom: 12px; }
 .folder-row span { flex: 1; overflow-wrap: anywhere; }
+/* Keep the desktop column count independent of the vertical scrollbar.
+   61px = both 8px body margins + 30px left inset + 15px right padding.
+   Let the scrollbar use the right gutter, capped at the visible edge. */
+@media (width > 520px) {
+  #grid { width: min(100vw - 61px, 100% - 22px); }
+}
 @media(max-width: 520px) {
   #grid { margin: 34px 8px 20px; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
   .tile { width: 100%; }
