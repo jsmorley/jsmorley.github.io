@@ -16,6 +16,7 @@
     if (typeof value !== 'string' || !value.trim() || /[\u0000-\u001f]/.test(value)) return false;
     try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
   };
+  const safeTileURL = value => value === 'jsmorley-pma://open' || safeURL(value);
   const safeImage = value => typeof value === 'string' && (!value || /^Images\/[a-z0-9_. -]+$/i.test(value) || /^data:image\/(png|jpeg|gif|webp|avif|bmp);base64,[a-z0-9+/=\s]+$/i.test(value) || safeURL(value));
   const safeColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
   const uid = () => 'item-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -49,7 +50,7 @@
         if (i.backgroundColor !== undefined && !safeColor(i.backgroundColor)) throw Error('Invalid background color.');
         if (i.links) {
           if (!Array.isArray(i.links) || i.links.length > 100 || i.links.some(l => typeof l.title !== 'string' || !safeURL(l.url))) throw Error('Invalid text links.');
-        } else if (!i.folder && !safeURL(i.url)) throw Error('Links must use HTTP or HTTPS.');
+        } else if (!i.folder && !safeTileURL(i.url)) throw Error('Links must use HTTP or HTTPS.');
       }
     }
     for (const p of s.pages) for (const i of p.items) if (i.folder && !ids.has(i.folder)) throw Error('A folder link points to a missing page.');
@@ -239,7 +240,7 @@
       });
     }
     formAction = async () => {
-      if (url && !safeURL(url.value.trim())) throw Error('Enter an HTTP or HTTPS URL.');
+      if (url && !safeTileURL(url.value.trim())) throw Error('Enter an HTTP or HTTPS URL.');
       const next = clone(state), items = next.pages.find(p => p.id === currentPageID).items;
       if (linkIndex !== undefined) {
         const group = items.find(i => i.id === item.id);
